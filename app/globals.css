@@ -1,8 +1,13 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
+  --background: #f7f5ef;
   --foreground: #171717;
+}
+
+html.dark {
+  --background: #09090b;
+  --foreground: #fafafa;
 }
 
 @theme inline {
@@ -12,15 +17,32 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
+  margin: 0;
+  background: linear-gradient(135deg, #f7f5ef 0%, #efe8dd 100%);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: "Inter", "Segoe UI", Arial, sans-serif;
+  letter-spacing: -0.01em;
+}
+
+html.dark body {
+  background: linear-gradient(135deg, #09090b 0%, #111114 100%);
+  color: var(--foreground);
+}
+
+::selection {
+  background: rgba(24, 24, 27, 0.18);
+  color: inherit;
+}
+
+a {
+  text-decoration: none;
 }
